@@ -1,0 +1,10 @@
+---
+name: semantic_search_update_no_embeddings_status_codes
+description: Recategorize Semantic Code Search status codes for unindexed projects, returning 202, 429, or 500 instead of 422 where appropriate
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640551
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272871
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641348
+milestone: '19.7'
+group: group::ai core infra
+type: gitlab_com_derisk
+default_enabled: false

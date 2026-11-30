@@ -1,0 +1,22 @@
+---
+Gitlab/PackageMetadataBoundary:
+  Details: grace period
+  Exclude:
+    - 'ee/app/graphql/resolvers/package_metadata/advisories_resolver.rb'
+    - 'ee/app/graphql/resolvers/package_metadata/advisory_resolver.rb'
+    - 'ee/app/graphql/types/vulnerability_type.rb'
+    - 'ee/app/models/sbom/malware_advisories_preloader.rb'
+    - 'ee/app/models/security/finding.rb'
+    - 'ee/app/models/security/finding_enrichment.rb'
+    - 'ee/app/models/vulnerabilities/identifier.rb'
+    - 'ee/app/services/concerns/security/finding_enrichment_sync.rb'
+    - 'ee/app/services/sbom/create_vulnerabilities_service.rb'
+    - 'ee/app/services/security/dependency_firewall/fetch_package_malicious_service.rb'
+    - 'ee/app/services/security/dependency_firewall/fetch_package_vulnerabilities_service.rb'
+    - 'ee/app/services/security/ingestion/tasks/ingest_finding_risk_scores.rb'
+    - 'ee/app/services/security/vulnerability_scanning/sbom_scan_result_caching_service.rb'
+    - 'ee/app/workers/security/sync_finding_enrichment_worker.rb'
+    - 'ee/lib/api/security/vulnerability_scanning/sbom_scans.rb'
+    - 'ee/lib/gitlab/license_scanning/package_licenses.rb'
+    - 'ee/lib/gitlab/vulnerability_scanning/advisory.rb'
+    - 'ee/lib/gitlab/vulnerability_scanning/security_report_builder.rb'

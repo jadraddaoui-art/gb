@@ -1,0 +1,10 @@
+---
+name: workplan_implementation_states
+description: Shows the implementation state of a work item in the Workplan widget
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/638199
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271513
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640723
+milestone: '19.7'
+group: group::spec-driven development
+type: wip
+default_enabled: false

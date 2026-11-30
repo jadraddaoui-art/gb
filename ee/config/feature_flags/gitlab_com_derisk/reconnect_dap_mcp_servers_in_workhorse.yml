@@ -1,0 +1,11 @@
+---
+name: reconnect_dap_mcp_servers_in_workhorse
+description: Controls whether Workhorse reconnects to an MCP server after its connection
+  closes during a DAP session
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/638180
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271873
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639935
+milestone: '19.7'
+group: group::agent execution
+type: gitlab_com_derisk
+default_enabled: false

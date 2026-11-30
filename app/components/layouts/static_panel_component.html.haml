@@ -1,0 +1,35 @@
+.paneled-view.static-panel.js-static-panel.js-paneled-view.content-wrapper{ @html_options, class: panel_classes }
+  - if render_sidebar?
+    -# Spans the panel's full height, next to the header and content. See layouts/panel_sidebar.scss
+    .panel-sidebar
+      %nav.panel-sidebar-nav.js-panel-sidebar{ class: sidebar_state_class, style: "--panel-sidebar-width: #{sidebar_width}px", 'aria-label': sidebar_label, data: { open_storage_key: sidebar_open_cookie, testid: 'panel-sidebar' } }
+        .panel-sidebar-inner
+          .panel-sidebar-header.gl-flex.gl-shrink-0.gl-items-center.gl-gap-3
+            = render Pajamas::ButtonComponent.new(size: :small, icon: 'chevron-double-lg-left', button_options: { class: 'js-panel-sidebar-close has-tooltip', title: _('Close sidebar'), 'aria-label': _('Close sidebar'), data: { placement: 'bottom', testid: 'panel-sidebar-close' } })
+            -# Always rendered, so `PanelSidebarPortal` can fill it
+            .panel-sidebar-actions.js-panel-sidebar-actions.gl-ml-auto.gl-flex.gl-items-center.gl-gap-3{ data: { testid: 'panel-sidebar-actions' } }
+              = sidebar_actions
+          .panel-sidebar-body.js-panel-sidebar-body.gl-flex.gl-min-h-0.gl-grow.gl-flex-col.gl-overflow-y-auto{ data: { testid: 'panel-sidebar-body' } }
+            = sidebar
+        - if sidebar_resizable?
+          .js-panel-sidebar-resizer{ data: { storage_key: sidebar_width_cookie, width: sidebar_width, default_width: self.class::SIDEBAR_DEFAULT_WIDTH, min_width: self.class::SIDEBAR_MIN_WIDTH, max_width: self.class::SIDEBAR_MAX_WIDTH } }
+  -# The header sits outside main's container, so it needs its own for `@*/panel:` utilities in header actions.
+  .panel-header{ class: 'gl-@container/panel' }
+    .panel-header-inner.js-panel-header-inner{ class: panel_header_bar_classes }
+      - if render_sidebar?
+        .panel-sidebar-toggle.js-panel-sidebar-toggle{ class: ['print:gl-hidden', sidebar_state_class] }
+          = render Pajamas::ButtonComponent.new(size: :small, icon: 'sidebar', button_options: { class: 'js-panel-sidebar-open has-tooltip', title: _('Open sidebar'), 'aria-label': _('Open sidebar'), data: { placement: 'bottom', testid: 'panel-sidebar-open' } })
+          %span.gl-border-r.gl-h-5
+      = header
+      %section.panel-header-inner-actions.js-panel-actions-landmark{ actions_landmark_attributes }
+        = actions
+        .panel-header-inner-actions-portal-target.js-panel-actions-portal-target
+  .panel-content
+    .panel-content-inner.js-static-panel-inner
+      = before_body
+      %div{ @container_options }
+        -# No bottom padding here: inside the scroll container it traps sticky children (e.g. the detail-layout sidebar) above the bottom. The bottom gap comes from .panel-content.
+        %main#content-body.content{ **@main_options, class: "gl-@container/panel" }
+          = body
+      = after_body
+    = footer

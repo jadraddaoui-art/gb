@@ -1,0 +1,26 @@
+# @feature_category: duo_agent_platform
+
+query getDuoWorkflowMergeRequestLinks($workflowId: AiDuoWorkflowsWorkflowID!) {
+  duoWorkflowWorkflows(workflowId: $workflowId) {
+    nodes {
+      id
+      mergeRequestLinks(first: 20) {
+        nodes {
+          linkType
+          mergeRequest {
+            id
+            iid
+            webPath
+            state
+            # Only whether any reviewer is assigned matters.
+            reviewers(first: 1) {
+              nodes {
+                id
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

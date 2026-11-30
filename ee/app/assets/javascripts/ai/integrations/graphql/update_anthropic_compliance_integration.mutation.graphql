@@ -1,0 +1,9 @@
+# @feature_category: ai_governance
+mutation updateAnthropicComplianceIntegration($groupPath: ID!, $apiKey: String, $enabled: Boolean) {
+  anthropicComplianceIntegrationUpdate(
+    input: { groupPath: $groupPath, apiKey: $apiKey, enabled: $enabled }
+  ) {
+    errors
+    errorReason
+  }
+}

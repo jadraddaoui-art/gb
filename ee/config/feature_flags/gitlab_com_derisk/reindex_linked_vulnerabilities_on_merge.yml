@@ -1,0 +1,11 @@
+---
+name: reindex_linked_vulnerabilities_on_merge
+description: Queues the worker that re-indexes linked vulnerabilities when a merge
+  request merges.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/627645
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271328
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640798
+milestone: '19.7'
+group: group::vulnerability management
+type: gitlab_com_derisk
+default_enabled: false

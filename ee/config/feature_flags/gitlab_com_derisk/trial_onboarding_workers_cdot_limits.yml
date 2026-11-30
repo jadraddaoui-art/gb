@@ -1,0 +1,10 @@
+---
+name: trial_onboarding_workers_cdot_limits
+description: Caps retries and concurrency of Onboarding::CreateIterableTriggerWorker and GitlabSubscriptions::Trials::ApplyTrialWorker and stops retrying requests CustomersDot rejected
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/635547
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271464
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640441
+milestone: '19.7'
+group: group::acquisition
+type: gitlab_com_derisk
+default_enabled: false

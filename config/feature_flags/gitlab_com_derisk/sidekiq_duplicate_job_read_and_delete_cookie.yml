@@ -1,0 +1,11 @@
+---
+name: sidekiq_duplicate_job_read_and_delete_cookie
+description: Read and delete the Sidekiq deduplication cookie in one Redis transaction
+  before an until_executing job runs
+feature_issue_url:
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274611
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642833
+milestone: '19.7'
+group: group::tenant services
+type: gitlab_com_derisk
+default_enabled: false

@@ -1,0 +1,133 @@
+# Rate limit contract for the EE AI limiters.
+# Loaded at boot by Gitlab::RateLimit::RuleDocument and checked in CI by
+# `bundle exec rake gitlab:rate_limits:validate`.
+# Schema: gitlab.ratelimit.config.v1 AvailableLimiters, from gitlab-org/protos.
+#
+# A limiter is declared with its description in exactly one file. A later file
+# may list it again with available_properties only.
+available_limiters:
+  applimiter_ai_agent_audit_event_ingest:
+    description: Gitlab::ApplicationRateLimiter key ai_agent_audit_event_ingest. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+      - project
+  applimiter_ai_agent_identity_registration:
+    description: Gitlab::ApplicationRateLimiter key ai_agent_identity_registration. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+      - project
+  applimiter_ai_agent_session_creation:
+    description: Gitlab::ApplicationRateLimiter key ai_agent_session_creation. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+      - project
+  applimiter_ai_agent_session_token_creation:
+    description: Gitlab::ApplicationRateLimiter key ai_agent_session_token_creation. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+      - project
+  applimiter_ai_agent_session_token_creation_by_user:
+    description: Gitlab::ApplicationRateLimiter key ai_agent_session_token_creation_by_user. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+  applimiter_ai_audit_event_ingest_by_top_level_namespace:
+    description: Gitlab::ApplicationRateLimiter key ai_audit_event_ingest_by_top_level_namespace. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - namespace
+  applimiter_ai_catalog_config_validation:
+    description: Gitlab::ApplicationRateLimiter key ai_catalog_config_validation. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+  applimiter_ai_catalog_item_consumer_bulk_create:
+    description: Gitlab::ApplicationRateLimiter key ai_catalog_item_consumer_bulk_create. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+  applimiter_ai_catalog_item_consumer_create:
+    description: Gitlab::ApplicationRateLimiter key ai_catalog_item_consumer_create. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+  applimiter_ai_catalog_item_consumer_delete:
+    description: Gitlab::ApplicationRateLimiter key ai_catalog_item_consumer_delete. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+  applimiter_ai_catalog_item_report:
+    description: Gitlab::ApplicationRateLimiter key ai_catalog_item_report. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+  applimiter_ai_duo_workflow_audit_event_ingest:
+    description: Gitlab::ApplicationRateLimiter key ai_duo_workflow_audit_event_ingest. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+  applimiter_ai_governance_sessions_api:
+    description: Gitlab::ApplicationRateLimiter key ai_governance_sessions_api. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+      - namespace
+  applimiter_ai_model_selection_namespace_update:
+    description: Gitlab::ApplicationRateLimiter key ai_model_selection_namespace_update. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+  applimiter_ai_session_artifact_download:
+    description: Gitlab::ApplicationRateLimiter key ai_session_artifact_download. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+  applimiter_ai_tool_rules_bulk_update:
+    description: Gitlab::ApplicationRateLimiter key ai_tool_rules_bulk_update. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+  applimiter_ai_users_per_ip:
+    description: Gitlab::ApplicationRateLimiter key ai_users_per_ip. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - ip
+      - user_id
+  applimiter_anthropic_compliance_key_verification_by_group:
+    description: Gitlab::ApplicationRateLimiter key anthropic_compliance_key_verification_by_group. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - group
+  applimiter_anthropic_compliance_key_verification_by_user:
+    description: Gitlab::ApplicationRateLimiter key anthropic_compliance_key_verification_by_user. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+  applimiter_ai_suggested_reviewers_create:
+    description: Gitlab::ApplicationRateLimiter key ai_suggested_reviewers_create. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+      - project
+  applimiter_code_suggestions_connection_details:
+    description: Gitlab::ApplicationRateLimiter key code_suggestions_connection_details. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+  applimiter_code_suggestions_direct_access:
+    description: Gitlab::ApplicationRateLimiter key code_suggestions_direct_access. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+  applimiter_create_duo_otel_workflow:
+    description: Gitlab::ApplicationRateLimiter key create_duo_otel_workflow. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+  applimiter_duo_code_review_mention:
+    description: Gitlab::ApplicationRateLimiter key duo_code_review_mention. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+  applimiter_duo_code_review_mention_limit_notice:
+    description: Gitlab::ApplicationRateLimiter key duo_code_review_mention_limit_notice. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+  applimiter_duo_workflow_direct_access:
+    description: Gitlab::ApplicationRateLimiter key duo_workflow_direct_access. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+  applimiter_duo_workflow_project_search:
+    description: Gitlab::ApplicationRateLimiter key duo_workflow_project_search. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+      - project
+  applimiter_duo_workflow_session_file_upload:
+    description: Gitlab::ApplicationRateLimiter key duo_workflow_session_file_upload. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+  applimiter_duo_workflow_unauthorized_access:
+    description: Gitlab::ApplicationRateLimiter key duo_workflow_unauthorized_access. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+      - duo_workflow
